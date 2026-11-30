@@ -143,6 +143,13 @@ h2{font-size:20px;line-height:1.4;text-transform:uppercase;font-weight:700;lette
 .reception-times>div{display:flex;flex-direction:column;align-items:center}
 .reception-times span{font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:#ece4d8b3}
 .reception-times strong{font-size:18px;font-weight:500;margin-top:4px}
+.reception-times>div{flex:1 1 0;max-width:180px;text-align:center}
+.reception-times small{font-size:12px;line-height:1.4;color:#ece4d8b3;margin-top:4px}
+.reception-times small span{text-transform:none;letter-spacing:0;font-size:inherit}
+.ceremony-times{gap:20px;margin-top:0;width:100%}
+.ceremony-times span{white-space:nowrap}
+.ceremony-times strong{font-size:24px}
+.meal-times{margin-top:4px}
 .countdown-wrap{margin-top:16px}
 .countdown-wrap>p{color:#ece4d8b3}
 .countdown{display:flex;gap:16px;justify-content:center;margin-top:8px;min-height:48px}

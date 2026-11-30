@@ -10,8 +10,10 @@
   const parsedDate = /^\d{4}-\d{2}-\d{2}$/.test(dateInput) ? new Date(`${dateInput}T00:00:00Z`) : null;
   const calendarDate = parsedDate && !Number.isNaN(parsedDate.getTime()) && parsedDate.toISOString().slice(0, 10) === dateInput ? parsedDate : null;
   const dateParts = calendarDate ? dateInput.split("-").map(Number) : null;
-  const receptionTimeValid = /^([01]\d|2[0-3]):[0-5]\d$/.test(config.receptionTime || "");
-  const weddingDate = calendarDate && receptionTimeValid ? new Date(`${dateInput}T${config.receptionTime}:00+07:00`) : null;
+  // Hai lễ cùng ngày: đếm ngược và lịch bắt đầu từ giờ lễ sớm nhất, kết thúc sau lễ muộn nhất 90 phút.
+  const ceremonyTimes = [config.brideCeremonyTime, config.groomCeremonyTime].filter(time => /^([01]\d|2[0-3]):[0-5]\d$/.test(time || "")).sort();
+  const weddingDate = calendarDate && ceremonyTimes.length ? new Date(`${dateInput}T${ceremonyTimes[0]}:00+07:00`) : null;
+  const weddingEnd = weddingDate ? new Date(new Date(`${dateInput}T${ceremonyTimes.at(-1)}:00+07:00`).getTime() + 90 * 60000) : null;
   const dateOptions = { timeZone: "Asia/Ho_Chi_Minh" };
   const storageKey = `wedding-${config.date}-${config.groom}-${config.bride}`;
   // Màn mở và nhạc do opening.js quản lý; app.js chỉ lo nội dung thiệp.
@@ -48,6 +50,15 @@
     year: String(dateParts[0]),
   } : { long: "Ngày cưới sẽ thông báo sau", weekday: "Sẽ thông báo", day: "—", month: "—", year: "—" };
   $$("[data-date]").forEach(element => { element.textContent = formattedDates[element.dataset.date]; });
+  // Ngày riêng (vd. bữa cơm thân mật) hiện dạng "Thứ Tư, 23/12/2026"; thứ được tính từ ngày.
+  $$("[data-day-of]").forEach(element => {
+    const value = String(config[element.dataset.dayOf] || "");
+    const day = /^\d{4}-\d{2}-\d{2}$/.test(value) ? new Date(`${value}T00:00:00Z`) : null;
+    if (!day || Number.isNaN(day.getTime())) return;
+    const weekday = new Intl.DateTimeFormat("vi-VN", { timeZone: "UTC", weekday: "long" }).format(day);
+    const [year, month, date] = value.split("-");
+    element.textContent = `${weekday[0].toUpperCase()}${weekday.slice(1)}, ${date}/${month}/${year}`;
+  });
   document.title = `${config.groom} & ${config.bride} — Thiệp cưới`;
   const params = new URLSearchParams(location.search);
   $("#guest-name").textContent = (params.get("guest") || "").slice(0, 100);
@@ -311,7 +322,7 @@
     const formatDate = date => date.toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
     const escape = value => value.replace(/\\/g, "\\\\").replace(/\n/g, "\\n").replace(/[,;]/g, "\\$&");
     const venues = [config.groomVenue, config.brideVenue].filter(Boolean).join(" / ");
-    const ics = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//WeddingLetter//VI", "BEGIN:VEVENT", `UID:${config.date}-wedding@weddingletter.local`, `DTSTAMP:${formatDate(new Date())}`, `DTSTART:${formatDate(weddingDate)}`, `DTEND:${formatDate(new Date(weddingDate.getTime() + 3 * 3600000))}`, `SUMMARY:${escape(`Đám cưới ${config.groom} & ${config.bride}`)}`, `LOCATION:${escape(venues)}`, "END:VEVENT", "END:VCALENDAR"].join("\r\n");
+    const ics = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//WeddingLetter//VI", "BEGIN:VEVENT", `UID:${config.date}-wedding@weddingletter.local`, `DTSTAMP:${formatDate(new Date())}`, `DTSTART:${formatDate(weddingDate)}`, `DTEND:${formatDate(weddingEnd)}`, `SUMMARY:${escape(`Đám cưới ${config.groom} & ${config.bride}`)}`, `LOCATION:${escape(venues)}`, "END:VEVENT", "END:VCALENDAR"].join("\r\n");
     const url = URL.createObjectURL(new Blob([ics], { type: "text/calendar;charset=utf-8" }));
     const link = document.createElement("a");
     link.href = url; link.download = "lich-cuoi.ics"; link.click();
