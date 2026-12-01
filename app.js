@@ -69,6 +69,19 @@
     link.href = /^https:\/\/(www\.)?google\.com\/maps\//.test(pin) ? pin : `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(address)}`;
     link.setAttribute("aria-label", `Chỉ đường tới ${link.dataset.mapLabel}: ${address}`);
   });
+  // Bản đồ nhúng có điểm ghim (theo toạ độ, hoặc theo chữ địa chỉ nếu chưa có toạ độ); chỉ tải khi khách cuộn tới gần.
+  $$("[data-map-embed]").forEach(box => {
+    const key = box.dataset.mapEmbed;
+    const coords = String(config[`${key}Coords`] || "").replace(/\s/g, "");
+    const query = /^-?\d+(\.\d+)?,-?\d+(\.\d+)?$/.test(coords) ? coords : String(config[key] || "").trim();
+    if (!query) { box.hidden = true; return; }
+    const frame = document.createElement("iframe");
+    frame.src = `https://maps.google.com/maps?q=${encodeURIComponent(query)}&z=16&hl=vi&output=embed`;
+    frame.loading = "lazy";
+    frame.referrerPolicy = "no-referrer-when-downgrade";
+    frame.title = `Bản đồ ${key === "groomVenue" ? "nhà trai" : "nhà gái"}`;
+    box.append(frame);
+  });
 
   // Tự cuộn nhẹ sau khi mở thiệp. Khách chạm/cuộn/gõ phím thì dừng, để yên vài giây thì cuộn tiếp.
   const autoScroll = { speed: 140 / 3, resumeDelay: 6000, pausedUntil: 0, position: 0, last: 0, running: false };

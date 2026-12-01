@@ -28,6 +28,9 @@ window.WEDDING_CONFIG = {
   // Địa chỉ trong phần "Địa điểm tổ chức" (nút Chỉ đường mở Google Maps theo địa chỉ này).
   groomVenue: "TDP Ninh Tiến (Quyết Tiến), phường Cảnh Thụy, TP Bắc Ninh",
   brideVenue: "Thôn Quốc Khánh, xã Xuân Hưng, tỉnh Ninh Bình",
+  // Toạ độ để hiện bản đồ có điểm ghim ngay trong thẻ địa điểm.
+  groomVenueCoords: "21.194342105159283,106.28332917302573",
+  brideVenueCoords: "20.2706923,106.3657916",
   // Điểm ghim chính xác cho nút "Chỉ đường" (chữ địa chỉ ở trên vẫn giữ nguyên).
   groomVenueMap: "https://www.google.com/maps/search/?api=1&query=21.194342105159283,106.28332917302573",
   brideVenueMap: "https://www.google.com/maps/place/V%E1%BA%ADt+T%C6%B0+N%C3%B4ng+Nghi%E1%BB%87p+S%C6%A1n+Thu/@20.2706923,106.3657916,17z/data=!4m6!3m5!1s0x3135e3f8aee68ac5:0x1f8c47c72b184c6b!8m2!3d20.2706923!4d106.3657916!16s%2Fg%2F11fmpk8t_7",
