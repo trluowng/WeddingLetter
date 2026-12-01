@@ -64,7 +64,9 @@
   $("#guest-name").textContent = (params.get("guest") || "").slice(0, 100);
   $$('[data-map-address]').forEach(link => {
     const address = String(config[link.dataset.mapAddress] || "").trim();
-    link.href = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(address)}`;
+    // Có điểm ghim chính xác (groomVenueMap / brideVenueMap) thì dùng; không thì tìm theo chữ địa chỉ.
+    const pin = String(config[`${link.dataset.mapAddress}Map`] || "");
+    link.href = /^https:\/\/(www\.)?google\.com\/maps\//.test(pin) ? pin : `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(address)}`;
     link.setAttribute("aria-label", `Chỉ đường tới ${link.dataset.mapLabel}: ${address}`);
   });
 
