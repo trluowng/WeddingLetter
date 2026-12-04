@@ -36,5 +36,7 @@ window.WEDDING_CONFIG = {
   brideVenueMap: "https://www.google.com/maps/place/V%E1%BA%ADt+T%C6%B0+N%C3%B4ng+Nghi%E1%BB%87p+S%C6%A1n+Thu/@20.2706923,106.3657916,17z/data=!4m6!3m5!1s0x3135e3f8aee68ac5:0x1f8c47c72b184c6b!8m2!3d20.2706923!4d106.3657916!16s%2Fg%2F11fmpk8t_7",
   // Thêm tài khoản thật khi sử dụng, ví dụ:
   // { label: "Chú rể", bank: "Vietcombank", name: "TEN CHU TAI KHOAN", number: "...", qr: "assets/images/qr-chu-re.png" }
-  giftAccounts: [],
+  giftAccounts: [
+    { label: "Chú rể", bank: "Vietcombank", name: "NGUYEN TRONG DUNG", number: "1064158629", qr: "assets/images/qr-chu-re.jpg" },
+  ],
 };

@@ -452,8 +452,12 @@
       const card = document.createElement("div"); card.className = "gift-account";
       const title = document.createElement("h3"); title.textContent = account.label;
       card.append(title);
-      [account.bank, account.name, account.number].forEach(text => { const line = document.createElement("p"); line.textContent = text; card.append(line); });
-      if (account.qr) { const img = document.createElement("img"); img.src = account.qr; img.alt = `Mã QR ${account.label}`; card.append(img); }
+      // Mã QR ở trên, ngay dưới là tên chủ tài khoản, số tài khoản và ngân hàng.
+      if (account.qr) { const img = document.createElement("img"); img.src = account.qr; img.alt = `Mã QR chuyển khoản ${account.label}`; card.append(img); }
+      [[account.name, "gift-name"], [account.number, "gift-number"], [account.bank, "gift-bank"]].forEach(([text, className]) => {
+        if (!text) return;
+        const line = document.createElement("p"); line.className = className; line.textContent = text; card.append(line);
+      });
       const copy = document.createElement("button"); copy.type = "button"; copy.textContent = "Sao chép số tài khoản";
       copy.addEventListener("click", async () => {
         try { await navigator.clipboard.writeText(account.number); toast("Đã sao chép số tài khoản."); }
