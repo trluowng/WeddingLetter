@@ -38,5 +38,6 @@ window.WEDDING_CONFIG = {
   // { label: "Chú rể", bank: "Vietcombank", name: "TEN CHU TAI KHOAN", number: "...", qr: "assets/images/qr-chu-re.png" }
   giftAccounts: [
     { label: "Chú rể", bank: "Vietcombank", name: "NGUYEN TRONG DUNG", number: "1064158629", qr: "assets/images/qr-chu-re.jpg" },
+    { label: "Cô dâu", bank: "TPBank", name: "TRAN THI THU CUC", number: "00839446002", qr: "assets/images/qr-co-dau.jpg" },
   ],
 };
